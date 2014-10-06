@@ -70,7 +70,7 @@ deploy:
           ExecStartPre=-/usr/bin/docker kill $WERCKER_APPLICATION_NAME
           ExecStartPre=-/usr/bin/docker rm $WERCKER_APPLICATION_NAME
           ExecStartPre=/usr/bin/docker pull $DOCKER_IMAGE_NAME:$WERCKER_GIT_COMMIT
-          ExecStart=/usr/bin/docker run --name $WERCKER_APPLICATION_NAME -p 80:80 --restart="always" $DOCKER_IMAGE_NAME:$WERCKER_GIT_COMMIT
+          ExecStart=/usr/bin/docker run --name $WERCKER_APPLICATION_NAME -p 80:80 --restart='always' $DOCKER_IMAGE_NAME:$WERCKER_GIT_COMMIT
           [Install]
           WantedBy=multi-user.target
     - script:
