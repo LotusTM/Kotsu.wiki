@@ -66,29 +66,29 @@ deploy:
           [Service]
           User=core
           TimeoutStartSec=0
-          EnvironmentFile=-/etc/app.conf
-          ExecStartPre=-/usr/bin/docker kill app
-          ExecStartPre=-/usr/bin/docker rm app
+          EnvironmentFile=-/etc/$WERCKER_APPLICATION_NAME.conf
+          ExecStartPre=-/usr/bin/docker kill $WERCKER_APPLICATION_NAME
+          ExecStartPre=-/usr/bin/docker rm $WERCKER_APPLICATION_NAME
           ExecStartPre=/usr/bin/docker pull $DOCKER_IMAGE_NAME:$WERCKER_GIT_COMMIT
-          ExecStart=/usr/bin/docker run --name app -p 80:80 --restart="always" $DOCKER_IMAGE_NAME:$WERCKER_GIT_COMMIT
+          ExecStart=/usr/bin/docker run --name $WERCKER_APPLICATION_NAME -p 80:80 --restart="always" $DOCKER_IMAGE_NAME:$WERCKER_GIT_COMMIT
           [Install]
           WantedBy=multi-user.target
     - script:
         name: copy service file
-        code: scp $SERVICE_PATH core@$DEPLOY_SERVER:/home/core/app.service
+        code: scp $SERVICE_PATH core@$DEPLOY_SERVER:/home/core/$WERCKER_APPLICATION_NAME.service
     - script:
         name: login to docker hub
         code: ssh core@$DEPLOY_SERVER docker login -u $DOCKER_USER -p $DOCKER_PASSWORD -e $DOCKER_EMAIL
     - script:
         name: link service file
-        code: ssh core@$DEPLOY_SERVER sudo mv /home/core/app.service /etc/systemd/system/app.service
+        code: ssh core@$DEPLOY_SERVER sudo mv /home/core/$WERCKER_APPLICATION_NAME.service /etc/systemd/system/$WERCKER_APPLICATION_NAME.service
     - script:
         name: reload systemd
         code: ssh core@$DEPLOY_SERVER sudo systemctl daemon-reload
     - script:
         name: enable service
-        code: ssh core@$DEPLOY_SERVER sudo systemctl enable app.service
+        code: ssh core@$DEPLOY_SERVER sudo systemctl enable $WERCKER_APPLICATION_NAME.service
     - script:
         name: restart service
-        code: ssh core@$DEPLOY_SERVER sudo systemctl restart app.service
+        code: ssh core@$DEPLOY_SERVER sudo systemctl restart $WERCKER_APPLICATION_NAME.service
 ```
