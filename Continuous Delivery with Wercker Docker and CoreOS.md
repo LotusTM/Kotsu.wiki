@@ -19,8 +19,8 @@
 4. Configure Deploy step in Wercker  
   a) Create a `Custom deploy` target in `Deploy targets` section (ex. Kotsu)  
   b) Add following **protected** environment variables to `Deploy pipeline`
-    * `DEPLOY_SERVER` - put IP address of server from step 3.2.
-    * `SERVER_KEY` - select SSH key from step 2.3.
+    * `DEPLOY_SERVER` - put IP address of server from step 3.c
+    * `SERVER_KEY` - select SSH key from step 2.d
 
   c) Enable auto deploy for production or master branch
 5. Add to the project `Dockerfile` with next content:
