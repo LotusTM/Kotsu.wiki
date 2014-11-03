@@ -26,7 +26,7 @@
 5. Add to the project `Dockerfile` with next content:
 ```
 FROM dockerfile/nginx
-ADD ./build/ /usr/share/nginx/html/
+ADD ./build/ /var/www/html
 ```
 6. Add next steps to the end of **build section** in your wercker.yml:
 ```
