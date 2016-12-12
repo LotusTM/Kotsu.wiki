@@ -1,5 +1,3 @@
-Welcome to the Kotsu wiki!
-
 # Continuous Integration (CI)
 
 Service | Status
