@@ -1,7 +1,16 @@
 Welcome to the Kotsu wiki!
 
-# Deployment
-Hosting | Status
+# Continuous Integration (CI)
+
+Service | Status
+--- | ---
+Travis |
+CircleCI |
+Wercker |
+AppVeyor |
+
+# Continuous Deployment
+Service | Status
 --- | ---
 CoreOS | [supported] (https://github.com/LotusTM/Kotsu/wiki/Continuous-Delivery-with-Wercker-Docker-and-CoreOS)
 AWS Elastic Beanstalk |
