@@ -53,13 +53,15 @@ When predefined data simply doesn't cut, Kotsu provides handy ways to configurat
 
 Those variables available on all pages
 
-| property |                                       description                                       |
-|----------|-----------------------------------------------------------------------------------------|
-| `site`   | Stores site-related properties                                                          |
-| `page`   | Stores page-specific variables                                                          |
-| `path`   | Stores important for templates paths, which were configured in Gruntfile                |
-| `env`    | Stores environment state                                                                |
-| `data`   | Recommended place to keep all site-related data. Products, contacts, etc. Not mandatory |
+|    property    |                                       description                                       |
+|----------------|-----------------------------------------------------------------------------------------|
+| `path`         | Stores important for templates paths, which were configured in Gruntfile                |
+| `site`         | Stores site-related properties                                                          |
+| `page`         | Stores page-specific variables                                                          |
+| `pageDefaults` | Stores defaults for all pages                                                           |
+| `social`       | Stores information about social services used on website                                |
+| `env`          | Stores environment state                                                                |
+| `data`         | Recommended place to keep all site-related data. Products, contacts, etc. Not mandatory |
 
 ## `site` properties
 
@@ -76,8 +78,7 @@ Note, that most of predefined properties taken from `package.json`, or `gruntfil
 | `[site.viewport]`          | `String`         | `width=device-width, initial-scale=1`                                            | Site-wide `<meta name='viewport' content='...'>` content.                                                                                                                                                                                                                     |
 | `[site.themeColor]`        | `String`         | `#a593e0`                                                                        | Color of bar on Android devices. Some other browsers can use this property too. By default, used as primary color in styles.                                                                                                                                                  |
 | `site.homepage`            | `String`         | Defined with `$SITENAME` env variable value, otherwise `package.json` `homepage` | Used to built varius full, absolute urls to current website. Due to that fact is mandatory, especially for built-in SEO optimizations.                                                                                                                                        |
-| `[site.twitter]`           | `String`         | `package.json` `twitter` property                                                | Twitter account, with leading `@`. By default used for Twitter meta data.                                                                                                                                                                                                     |
-| `[site.version]`           | `String`         | `package.json` `version` property                                                | Website version. By default used in footer, just for fun. But better use it in your Styleguide.                                                                                                                                                                               |
+| `[site.logo]`              | `String`         | `/${imagesPath}/logo.svg`                                                        | Path to site logo file                                                                                                                                                                                                                                                        |
 | `site.locales`             | `Object`         | Defined in `gruntfile` locales                                                   | List of locales which uses website. It should always match defines in `gruntfile` locales list. It used to build some crucial website features, like alternate urls, page `lang` property and assembling proper page urls. Any website should have at least 1 defined locale. |
 | `site.baseLocale`          | `String`         | Defined in `gruntfile` base locale                                               | Base locale of website. Should match defined in `gruntfile` base locale, and should be among defines locales. It is mandatory for all websites, since it is crucial to built at least proper alternate urls and define page `lang`.                                           |
 | `[site.googleAnalyticsId]` | `String` `false` | `false`                                                                          | Id of Google Analytics counter. Set to `false` to disable.                                                                                                                                                                                                                    |
@@ -138,3 +139,19 @@ Non-optional variables (without `[]`) are mandatory to be defined in Front Matte
 | `[page.showContentTitle]`    | `Boolean`  | `pageDefaults.showContentTitle`                                        | Whether `page.contentTitle` should be displayed. Useful for pages like index page, where content title isn't desired.                                                                                                                                                                                                                                                                                                    |
 | `[page.showBreadcrumb]`      | `Boolean`  | `pageDefaults.showBreadcrumb`                                          | Whether `Breadcrumb` component be displayed.                                                                                                                                                                                                                                                                                                                                                                             |
 | `[page.showSidebar]`         | `Boolean`  | `pageDefaults.showSidebar`                                             | Whether `{% block sidebar %}` content should be displayed.                                                                                                                                                                                                                                                                                                                                                               |
+
+## `social` properties
+
+By default Kotsu comes with preconfigured socials for Twitter and Facebook.
+
+Based on this data generated `Organization` structured data which points with `sameAs` properties to those services.
+
+Also, this data used to generate Open Graph and Twitter Cards data.
+
+This data can be used in projects to output information about projects' social networks whenever needed.
+
+|             property             |   type   | default value |                                           description                                            |
+|----------------------------------|----------|---------------|--------------------------------------------------------------------------------------------------|
+| `[social.{service_name}.handle]` | `String` | `none`        | Handle with leading `@`. Most often used for Twitter meta data.                                  |
+| `[social.{service_name}.image]`  | `String` | `none`        | Image to associated with social service image. By default used for Open Graph and Twitter Cards. |
+| `[social.{service_name}.url]`    | `String` | `none`        | Url, leading to service. By default used for `Organization` `sameAs` property.                   |
