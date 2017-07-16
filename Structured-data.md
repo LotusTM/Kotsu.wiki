@@ -107,7 +107,22 @@ So, it is quite okey that you will need to add your own structured data. Follow 
 
 When structured data tied to specific pages, like in case of a Product or Review, add structured data right on relevant pages pages, where these entries occurs. To mix it with html or use `<meta>` tags is up to you.
 
-If structure data you want to add is global and relates to whole website (like, [LocalBusinesses](https://developers.google.com/search/docs/data-types/local-businesses) or [Corporate contacts](https://developers.google.com/search/docs/data-types/corporate-contacts)) it is better to add them in [`_base.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_base.nj) layout, where `WebSite` and `Organization` stored, right under `<head>` closing tag.
+If structure data you want to add is global and relates to whole website (like, [LocalBusinesses](https://developers.google.com/search/docs/data-types/local-businesses) or [Corporate contacts](https://developers.google.com/search/docs/data-types/corporate-contacts)) it is better to add them in `<head>` of [`_base.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_base.nj) layout, where `WebSite` and `Organization` stored.
+
+Since in `<head>` you can not nest elements to create types and it is anyway recommended to resource globally available structured data, follow this patter to make it work:
+
+```html
+<head>
+    ...
+
+    <meta typeof='Schema.org_type_here' resource='#this-YOUR_TYPE_HERE'>
+    <meta about='#this-YOUR_TYPE_HERE' property='name' content='...'>
+    <meta about='#this-YOUR_TYPE_HERE' property='url' content='...'>
+    ...other related to `#this-YOUR_TYPE_HERE` properties
+
+    ...
+</head>
+```
 
 Don't forget to use Kotsu data and add new properties to it whenever your data shared across the site to keep crucial data well organized and centralized.
 
