@@ -2,7 +2,7 @@ Kotsu comes with already built-in minimal recommended structured data for social
 
 This allows to kick-in website quickly without worrying about typical optimizations for social services cards and search providers snippets, but in some cases it still require manual adjustments to fit specific websites.
 
-# Structured data format
+## Structured data format
 
 Kotsu opted to use [RDFa](https://rdfa.info/) syntax as a way to markup structured data.
 
@@ -12,7 +12,7 @@ RDFa was chosen over [Microdata](https://www.w3.org/TR/microdata/) because it is
 
 Some more information in relevant issue [#89](https://github.com/LotusTM/Kotsu/issues/89).
 
-# Structured data vocabulary
+## Structured data vocabulary
 
 [Schema.org](http://schema.org/) used as main vocabulary because of it wide popularity.
 
@@ -24,7 +24,7 @@ If you need even more vocabularies, you can always add it through RDFa `prefix` 
 
 Also, see issue [#89](https://github.com/LotusTM/Kotsu/issues/89).
 
-# Setting up structured data
+## Setting up structured data
 
 Kotsu will try to fill structured data as much as possible based on provided in [`source/data`](https://github.com/LotusTM/Kotsu/tree/master/source/data) data, and when no specific data available, it will try to fill it with more generic values.
 
@@ -32,7 +32,7 @@ Thus, it is crucial to change all default Kotsu values. More on Kotsu data [here
 
 In some cases you might need to adjust already existing structured data to fit your needs or add custom data. Head to [Customizing structured data](#customizing-structured-data) section for more information.
 
-# Out of box structured data
+## Out of box structured data
 
 Kotsu does not provide structured data for everything and tries to focus only on important for any website structured data.
 
@@ -63,7 +63,7 @@ Most part of default structured data is a part of [`_base.nj`](https://github.co
 
 Breadcrumb structure data is tied to [`Breadcrumb()`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_components/_Breadcrumb.nj) component, which is used in [`_main_.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_main.nj) by default. If you extend base layout directly, you will need to call that component somewhere in your document to make Breadcrumb structured data work. Or just pretend like you didn't read this.
 
-# `#this` resource
+## `#this` resource
 
 By default website `Organization` structured data, which represents site's owner or site itself, is resourced as `#this`.
 
@@ -75,19 +75,19 @@ For instance, it used in blog `NewsArticle` `publisher` property to reference cu
 <meta property='publisher' resource='#this'>
 ```
 
-# Customizing structured data
+## Customizing structured data
 
 When default Kotsu data isn't enough, it's time to make some manual adjustments.
 
 Lets look at most typical scenarios
   
-## Your site represents a Person, not an Organization
+### Your site represents a Person, not an Organization
 
 Change meta data in [`_base.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_base.nj) layout. Just look for `typeof='Organization'`, then change it to [Person](http://schema.org/Person) following all Schema.org guidelines. Do not remove `resource='#this'`, since even due to type change, it still can be referenced in most cases as publisher, or author or whenever you prefer.
 
 Note, that Google doesn't state anywhere that it supports `Person` type, so we can not guarantee that it will appear in search results.
 
-## You need additional structured data for Products, Reviews, etc.
+### You need additional structured data for Products, Reviews, etc.
 
 As already stated, Kotsu isn't packed with all structured data, since most part of it is quite opinionated and specific only for some portion of websites.
 
@@ -101,7 +101,7 @@ Don't forget to use Kotsu data and add new properties to it whenever your data s
 
 Keep in mind, that Google and other popular services supports limited amount of structured data. See [list of supported by Google structured data types](https://developers.google.com/search/docs/guides/search-gallery).
 
-## Open Graph or Twitter Cards structured data doesn't fit well
+### Open Graph or Twitter Cards structured data doesn't fit well
 
 As all other built-in structured data, Kotsu builds those based on provided to Kotsu [data](https://github.com/LotusTM/Kotsu/wiki/Data). Results usually should fit most cases. In very rare ones, you might need to adjust Open Graph or Twitter Cards structured data directly to add some not-so-often occurring information, like app id for Facebook.
 
