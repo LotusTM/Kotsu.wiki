@@ -4,7 +4,7 @@ Built-in data and how it is implemented within templates (and even styles) shoul
 
 For cases when it isn't enough, Kotsu has wide side of ways and entry points, at which can be defined additional data.
 
-# Data source
+## Data source
 
 Kotsu implies centralized approach and encourages to store all data within `source/data` directory. Note, that it intended for _data_, not configuration. Though, in some cases configuration can serve as quite legible data (for instance, project paths).
 
@@ -19,7 +19,7 @@ Note, that while usually most part of data should be gathered within `source/dat
 Besides, some data might come from middleware. For instance, page filepaths or locale information can be obtained only during rendering task, thus it injected during `nunjucks` and `grayMatter` tasks.
 
 
-# Defining custom data
+## Defining custom data
 
 When predefined data simply doesn't cut, Kotsu provides handy ways to configurate any additional data, which will became available to templates:
 
@@ -49,7 +49,7 @@ When predefined data simply doesn't cut, Kotsu provides handy ways to configurat
 
 5. Finally, `grayMatter` task hydrates extracted from pages Front Matter data with some additional properties, like `page.url`, which also can be discovered only when running task.
   
-# Predefined global variables
+## Predefined global variables
 
 Those variables available on all pages
 
@@ -63,7 +63,7 @@ Those variables available on all pages
 | `env`          | Stores environment state                                                                |
 | `data`         | Recommended place to keep all site-related data. Products, contacts, etc. Not mandatory |
 
-## `site` properties
+### `site` properties
 
 Those predefined properties can be changed by either editing `source/data/index.coffee` file, or by redefining them with `{{ config('site.myVar', 'value') }}` function.
 
@@ -84,7 +84,7 @@ Note, that most of predefined properties taken from `package.json`, or `gruntfil
 | `[site.googleAnalyticsId]` | `String` `false` | `false`                                                                          | Id of Google Analytics counter. Set to `false` to disable.                                                                                                                                                                                                                    |
 | `[site.yandexMetrikaId]`   | `String` `false` | `false`                                                                          | Id of Yandex.Metrika counter. Set to `false` to disable.                                                                                                                                                                                                                      |
 
-## `page` properties
+### `page` properties
 
 _Remember, that all defined within Front Matter custom properties will be also available under `page` variable._
 
@@ -140,7 +140,7 @@ Non-optional variables (without `[]`) are mandatory to be defined in Front Matte
 | `[page.showBreadcrumb]`      | `Boolean`  | `pageDefaults.showBreadcrumb`                                          | Whether `Breadcrumb` component be displayed.                                                                                                                                                                                                                                                                                                                                                                             |
 | `[page.showSidebar]`         | `Boolean`  | `pageDefaults.showSidebar`                                             | Whether `{% block sidebar %}` content should be displayed.                                                                                                                                                                                                                                                                                                                                                               |
 
-## `social` properties
+### `social` properties
 
 By default Kotsu comes with preconfigured socials for Twitter and Facebook.
 
