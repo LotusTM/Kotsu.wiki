@@ -61,11 +61,11 @@ And as part of [`blog/_entry.nj`](https://github.com/LotusTM/Kotsu/blob/master/s
 
 Most part of default structured data is a part of [`_base.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_base.nj) layout, so it is preferred to extend `_base.nj` whenever you need to build your own pages. Since base layout is mostly design-free and widely configurable, it shouldn't be hard. Otherwise, you will need to replicate that functionality.
 
-Breadcrumb structure data is tied to [`Breadcrumb()`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_components/_Breadcrumb.nj) component, which is used in [`_main_.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_main.nj) by default. If you extend base layout directly, you will need to call that component somewhere in your document to make Breadcrumb structured data work. Or just pretend like you didn't read this.
+Breadcrumb structured data is tied to [`Breadcrumb()`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_components/_Breadcrumb.nj) component, which is used in [`_main_.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_main.nj) by default. If you extend base layout directly, you will need to call that component somewhere in your document to make Breadcrumb structured data work. Or just pretend like you didn't read this.
 
 ## Resources
 
-Sometimes you might need to use certain structure data, which already exists on your website, in another structure data. For instance, `NewsArticle` `publisher` property expects a `Person` or `Organization`, and in most cases you'd want to state as publisher yourself or your organization.
+Sometimes you might need to use certain structured data, which already exists on your website, in another structured data. For instance, `NewsArticle` `publisher` property expects a `Person` or `Organization`, and in most cases you'd want to state as publisher yourself or your organization.
 
 Structured data about your Organization (website) already provided, so repeating all properties inside `NewsArticle` `publisher` can be cumbersome.
 
@@ -107,7 +107,7 @@ So, it is quite okey that you will need to add your own structured data. Follow 
 
 When structured data tied to specific pages, like in case of a Product or Review, add structured data right on relevant pages pages, where these entries occurs. To mix it with html or use `<meta>` tags is up to you.
 
-If structure data you want to add is global and relates to whole website (like, [LocalBusinesses](https://developers.google.com/search/docs/data-types/local-businesses) or [Corporate contacts](https://developers.google.com/search/docs/data-types/corporate-contacts)) it is better to add them in `<head>` of [`_base.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_base.nj) layout, where `WebSite` and `Organization` stored.
+If structured data you want to add is global and relates to whole website (like, [LocalBusinesses](https://developers.google.com/search/docs/data-types/local-businesses) or [Corporate contacts](https://developers.google.com/search/docs/data-types/corporate-contacts)) it is better to add them in `<head>` of [`_base.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_base.nj) layout, where `WebSite` and `Organization` stored.
 
 Since in `<head>` you can not nest elements to create types and it is anyway recommended to resource globally available structured data, follow this patter to make it work:
 
