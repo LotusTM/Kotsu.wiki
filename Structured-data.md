@@ -63,9 +63,17 @@ Most part of default structured data is a part of [`_base.nj`](https://github.co
 
 Breadcrumb structure data is tied to [`Breadcrumb()`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_components/_Breadcrumb.nj) component, which is used in [`_main_.nj`](https://github.com/LotusTM/Kotsu/blob/master/source/templates/_layouts/_main.nj) by default. If you extend base layout directly, you will need to call that component somewhere in your document to make Breadcrumb structured data work. Or just pretend like you didn't read this.
 
-## `#this` resource
+## Resources
 
-By default website `Organization` structured data, which represents site's owner or site itself, is resourced as `#this`.
+Sometimes you might need to use certain structure data, which already exists on your website, in another structure data. For instance, `NewsArticle` `publisher` property expects a `Person` or `Organization`, and in most cases you'd want to state as publisher yourself or your organization.
+
+Structured data about your Organization (website) already provided, so repeating all properties inside `NewsArticle` `publisher` can be cumbersome.
+
+Fortunately, RDFa allows to refer already existing on website structured data. And to facilitate it, Kotsu provide some useful resources ids.
+
+### `#this`
+
+By default website `Organization` structured data, which represents site owner or site itself, is resourced as `#this`.
 
 It allows whenever needed to reference that structure instead of duplicating it properties.
 
@@ -74,6 +82,10 @@ For instance, it used in blog `NewsArticle` `publisher` property to reference cu
 ```html
 <meta property='publisher' resource='#this'>
 ```
+
+### `#this-website`
+
+Same way as with `#this`, Kotsu provides `#this-website` resource which points to current `WebSite` structured data and can be used to reference in other structured data.
 
 ## Customizing structured data
 
