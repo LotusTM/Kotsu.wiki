@@ -105,7 +105,7 @@ Such approach allows to avoid content duplication, since by some search provider
 
 Due to that, it is strongly recommended never to use trailing slash in urls to avoid additional redirects.
 
-Some additional information can be found in issue [#170](https://github.com/LotusTM/Kotsu/issues/170).
+More on this in issue [#170](https://github.com/LotusTM/Kotsu/issues/170).
 
 Just for the information, we opted to always remove trailing slash instead of always add it for directories only, because it makes operations with urls segments easier on frontend side.
 
