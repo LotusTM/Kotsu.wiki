@@ -60,7 +60,7 @@ If trailing slash will be explicitly added, Nginx simply will redirect that url 
 
 Note, that this recommendation is true only if Kotsu used with supplied Docker container and default container settings, otherwise it will depend on your server configuration.
 
-More on why this is recommended format [here](#Remove-trailing-slash).
+More on why this is recommended format [here](#remove-trailing-slash).
 
 ## Specificity of urls handling by supplied Nginx server
 
