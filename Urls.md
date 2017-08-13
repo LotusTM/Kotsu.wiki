@@ -56,7 +56,7 @@ href='/my-page/'
 href='/my-page/inner/'
 ```
 
-If trailing slash will be explicitly added, Nginx simply will redirect that url to the one without trailing slash, with 302 code. This is to avoid content duplication.
+If trailing slash will be explicitly added, Nginx simply will redirect that url to the one without trailing slash, with 301 code. This is to avoid content duplication.
 
 Note, that this recommendation is true only if Kotsu used with supplied Docker container and default container settings, otherwise it will depend on your server configuration.
 
@@ -64,7 +64,7 @@ More on why this is recommended format [here](#remove-trailing-slash).
 
 ## Specificity of urls handling by supplied Nginx server
 
-Out of box, Kotsu supplied with Nginx Docker container, which is preconfigured to operate with urls in specific way.
+Out of box, Kotsu supplied with Nginx Docker container, which is preconfigured to operate with urls in a specific way.
 
 ### Not found resources
 
