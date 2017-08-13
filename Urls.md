@@ -1,12 +1,12 @@
-In Kotsu all urls are just... well, urls.
+In Kotsu all URLs are just... well, URLs.
 
 However, there are few things should be highlighted.
 
-## Recommended format of urls
+## Recommended format of URLs
 
 ### Always root-relative
 
-For internal website urls it is recommended to use only root-relative urls and never absolute or document-relative ones.
+For internal website URLs, it is recommended to use only root-relative URLs and never absolute or document-relative ones.
 
 Ok urls:
 
@@ -23,11 +23,11 @@ href=''
 href='inner'
 ```
 
-While absolute urls will make your website less portable, they also are completely redundant. Though, they are acceptable for rare cases when absolute url should be provided (for instance, for Open Graph).
+While absolute URLs will make your website less portable, they also are completely redundant. Though, they are acceptable for rare cases when absolute URL should be provided (for instance, for Open Graph).
 
-Document-relative urls might be unwise idea, because they are affected by trailing slash:
+Document-relative URLs might be an unwise idea because they are affected by trailing slash:
 
-For url `/my-page/inner/`
+For URL `/my-page/inner/`
 
 ```html
 <a href='other'>Link</a>
@@ -35,11 +35,11 @@ For url `/my-page/inner/`
 
 will result in `/my-page/inner/other`.
 
-But if user will explicitly enter into browsers address bar `/my-page/inner`, same anchor will result in `/my-page/other`, because last segment will be considered a document.
+But if the user will explicitly enter into browsers address bar `/my-page/inner`, the same anchor will result in `/my-page/other`, because the last segment will be considered a document.
 
 ### Never with trailing slash
 
-Because of how supplied with Kotsu Nginx Docker container setted up by default and to avoid unnecessary redirects, we strongly recommend to never add trailing slash to the end of url.
+Because of how supplied with Kotsu Nginx Docker container set up by default and to avoid unnecessary redirects, we strongly recommend to never add a trailing slash to the end of URL.
 
 Ok urls:
 
@@ -62,13 +62,13 @@ Note, that this recommendation is true only if Kotsu used with supplied Docker c
 
 More on why this is recommended format [here](#remove-trailing-slash).
 
-## Specificity of urls handling by supplied Nginx server
+## Specificity of URLs handling by supplied Nginx server
 
-Out of box, Kotsu supplied with Nginx Docker container, which is preconfigured to operate with urls in a specific way.
+Out of the box, Kotsu supplied with Nginx Docker container, which is preconfigured to operate with URLs in a specific way.
 
 ### Not found resources
 
-If no file or page found at all, server will always serve `404.html` page:
+If no file or page found at all, the server will always serve `404.html` page:
 
 ```
 /nope
@@ -79,21 +79,21 @@ If no file or page found at all, server will always serve `404.html` page:
 
 ### Resolve to `index.html`
 
-If no file found with specified url, server will try to resolve to `index.html`:
+If no file found with specified URL, the server will try to resolve to `index.html`:
 
 ```
 /examples
 - Try file `/examples`
 - No file `/examples` found
 - Try file `/examples/index.html`
-- If found, serve, otherwise serve `404.html` page
+- If found, serve, otherwise, serve `404.html` page
 ```
 
-This feature allows to use human-readable urls by simply omitting `index.html` part.
+This feature allows using human-readable URLs by simply omitting `index.html` part.
 
 ### Remove trailing slash
 
-If url with trailing slash provided, server will redirect to same url without trailing slash:
+If URL with trailing slash provided, the server will redirect to the same URL without trailing slash:
 
 ```
 /examples/
@@ -101,47 +101,47 @@ If url with trailing slash provided, server will redirect to same url without tr
 - Continue with regular routine...
 ```
 
-Such approach allows to avoid content duplication, since by some search providers `/examples/` and `/examples` can be considered as two different pages with same content.
+Such approach allows avoiding content duplication, since by some search providers `/examples/` and `/examples` can be considered as two different pages with same content.
 
-Due to that, it is strongly recommended never to use trailing slash in urls to avoid additional redirects.
+Due to that, it is strongly recommended never to use a trailing slash in URLs to avoid additional redirects.
 
 More on this in issue [#170](https://github.com/LotusTM/Kotsu/issues/170).
 
-Just for the information, we opted to always remove trailing slash instead of always add it for directories only, because it makes operations with urls segments easier on frontend side.
+Just for the information, we opted to always remove trailing slash instead of always add it for directories only, because it makes operations with URLs segments easier on front-end side.
 
-For instance, it is not uncommon when you need to generate urls for some resources in loops. Unfortunately, frontend can't know is resource a file or a directory — it is known only to servers or through probing, which isn't sane thing to do for lots of urls. Because of that, frontend usually can't know should resource have trailing slash or not, and any urls with "wrong" trailing slash will result in additional redirect, which will decrease responsiveness of website navigation.
+For instance, it is not uncommon when you need to generate URLs for some resources in loops. Unfortunately, front-end can't know is resource a file or a directory — it is known only to servers or through probing, which isn't a sane thing to do for lots of URLs. Because of that, front-end usually can't know should resource have a trailing slash or not, and any URLs with "wrong" trailing slash will result in additional redirect, which will decrease the responsiveness of website navigation.
 
-To ease the pain, we simply made urls without trailing slahes always canonical, regardless of is it a file or a directory. We treat everything as a document. Now fronted should never care about trailing slashes at all — it just have to always omit it whenever possible and let server do all resolving.
+To ease the pain, we simply made URLs without trailing slashes always canonical, regardless of is it a file or a directory. We treat everything as a document. Now fronted should never care about trailing slashes at all — it just has to always omit it whenever possible and let the server do all resolving.
 
 ## Helpers
 
-To make work with urls easier, Kotsu provides few built-in custom function and components.
+To make work with URLs easier, Kotsu provides few built-in custom function and components.
 
 ### Nunjucks functions
 
 #### `urljoin`
 
-Accepts array of url segments and intelligently joins them into single url, resolved and normalized.
+Accepts array of URL segments and intelligently joins them into single URL, resolved and normalized.
 
 [Documentation](https://github.com/LotusTM/Kotsu/blob/master/modules/urljoin.js)
 
 #### `URI`
 
-Whole `URI.js` library available to Nunjucks to make urls manipulations easier.
+Whole `URI.js` library available to Nunjucks to make URLs manipulations easier.
 
 [Documentation](https://medialize.github.io/URI.js/)
 
 #### `absoluteurl`
 
-Takes in url. In case of absolute urls, returns it as it is, otherwise resolves against current site domain.
+Takes in URL. In a case of absolute URLs, returns it as it is, otherwise resolves against current site domain.
 
-Though, might be slightly obscure, this function is useful when you not sure will be input absolute url or no, but needs to always return absolute url, no matter what.
+Though, might be slightly obscure, this function is useful when you not sure will be input absolute URL or no, but needs to always return absolute URL, no matter what.
 
 [Documentation](https://github.com/LotusTM/Kotsu/blob/master/modules/nunjucks-extensions.coffee)
 
 #### `isActive`
 
-If compared url is part of current page url, will return true.
+If compared URL is part of current page URL, will return true.
 
 [Documentation](https://github.com/LotusTM/Kotsu/blob/master/modules/nunjucks-extensions.coffee)
 
@@ -149,9 +149,9 @@ If compared url is part of current page url, will return true.
 
 #### `Link`
 
-Based on `isActive` function, constructs whole anchor which will receive active class in case link considered active.
+Based on `isActive` function, constructs the whole anchor which will receive an active class in case link considered active.
 
-It will also try to load url from page Front Matter, in case it has custom one.
+It will also try to load URL from page Front Matter, in case it has a custom one.
 
 Useful for navigation links.
 
