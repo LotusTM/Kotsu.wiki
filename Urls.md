@@ -6,16 +6,16 @@ However, there are few things should be highlighted.
 
 ### Always root-relative
 
-For internal website URLs, it is recommended to use only root-relative URLs and never absolute or document-relative ones.
+For internal links, it is recommended to use only root-relative URLs and never absolute or document-relative ones.
 
-Ok urls:
+Ok:
 
 ```
 href='/'
 href='/my-page/inner'
 ```
 
-Not ok:
+Not Ok:
 
 ```
 href='https://example.com/my-page/inner'
@@ -23,7 +23,7 @@ href=''
 href='inner'
 ```
 
-While absolute URLs will make your website less portable, they also are completely redundant. Though, they are acceptable for rare cases when absolute URL should be provided (for instance, for Open Graph).
+While absolute URLs will make your website less portable, they are also completely redundant. Though, they are acceptable for rare cases when absolute URL should be provided (for instance, for Open Graph).
 
 Document-relative URLs might be an unwise idea because they are affected by trailing slash:
 
