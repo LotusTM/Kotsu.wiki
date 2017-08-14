@@ -35,7 +35,7 @@ For URL `/my-page/inner/`
 
 will result in `/my-page/inner/other`.
 
-But for URL `/my-page/inner`, the same anchor will result in `/my-page/other`, because the last segment will be considered as a document.
+But for `/my-page/inner`, the same anchor will result in `/my-page/other`, because the last segment will be considered as a document.
 
 ### Never with trailing slash
 
