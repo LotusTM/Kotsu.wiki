@@ -1,1 +1,0 @@
-Moved to https://github.com/LotusTM/Kotsu/blob/master/docs/Environment-variables.md
